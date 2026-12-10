@@ -23,12 +23,6 @@ importers:
       '@actions/tool-cache':
         specifier: ^4.0.0
         version: 4.0.0
-      '@types/node':
-        specifier: ^26.6.6
-        version: 26.6.6
-      '@types/semver':
-        specifier: ^7.8.0
-        version: 7.8.0
       axios:
         specifier: ^1.22.0
         version: 1.22.0
@@ -45,6 +39,12 @@ importers:
       '@pnpm/eslint-config':
         specifier: ^1100.0.2
         version: 1100.0.2(@typescript-eslint/utils@8.72.2(@typescript/typescript6@6.0.2)(eslint@10.14.0))
+      '@types/node':
+        specifier: ^26.6.6
+        version: 26.6.6
+      '@types/semver':
+        specifier: ^7.8.0
+        version: 7.8.0
       esbuild:
         specifier: ^0.28.2
         version: 0.28.2
