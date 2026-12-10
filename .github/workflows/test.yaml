@@ -20,7 +20,12 @@ jobs:
         os: ${{ github.actor == 'dependabot[bot]' && fromJSON('["ubuntu-latest"]') || fromJSON('["ubuntu-latest","windows-latest"]') }}
         version: ${{ github.actor == 'dependabot[bot]' && fromJSON('["12.21.0"]') || fromJSON('["11.22.0","12.21.0"]') }}
     steps:
-      - uses: actions/checkout@v7
+      - name: Harden the runner (Audit all outbound calls)
+        uses: step-security/harden-runner@v2
+        with:
+          egress-policy: audit
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - id: pnpm
         uses: ./
         with:
@@ -41,7 +46,12 @@ jobs:
         include: ${{ github.actor == 'dependabot[bot]' && fromJSON('[{"os":"ubuntu-latest","version":"12.21.0"}]') || fromJSON('[{"os":"ubuntu-latest","version":"12.21.0"},{"os":"ubuntu-24.04-arm","version":"12.21.0"},{"os":"macos-latest","version":"12.21.0"},{"os":"windows-latest","version":"12.21.0"}]') }}
 
     steps:
-      - uses: actions/checkout@v7
+      - name: Harden the runner (Audit all outbound calls)
+        uses: step-security/harden-runner@v2
+        with:
+          egress-policy: audit
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - id: pnpm
         uses: ./
@@ -81,7 +91,12 @@ jobs:
         os: ${{ github.actor == 'dependabot[bot]' && fromJSON('["ubuntu-latest"]') || fromJSON('["ubuntu-latest","ubuntu-24.04-arm","macos-latest","windows-latest"]') }}
 
     steps:
-      - uses: actions/checkout@v7
+      - name: Harden the runner (Audit all outbound calls)
+        uses: step-security/harden-runner@v2
+        with:
+          egress-policy: audit
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - id: pnpm
         uses: ./
@@ -112,7 +127,12 @@ jobs:
     name: 'Prime runtime cache'
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
+      - name: Harden the runner (Audit all outbound calls)
+        uses: step-security/harden-runner@v2
+        with:
+          egress-policy: audit
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - uses: ./
         with:
@@ -129,7 +149,12 @@ jobs:
     needs: runtime-cache-prime
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
+      - name: Harden the runner (Audit all outbound calls)
+        uses: step-security/harden-runner@v2
+        with:
+          egress-policy: audit
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       # Nothing listens on this registry, so a download would fail the step:
       # passing proves the executable came from the cache.
@@ -148,7 +173,12 @@ jobs:
     needs: runtime-cache-prime
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
+      - name: Harden the runner (Audit all outbound calls)
+        uses: step-security/harden-runner@v2
+        with:
+          egress-policy: audit
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       # `pnpm runtime set` always fetches SHASUMS256.txt(.sig) and index.json
       # from nodejs.org to verify the runtime, warm store or not, so the job
@@ -186,7 +216,12 @@ jobs:
     name: 'Runtime node + install on pnpm 11'
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
+      - name: Harden the runner (Audit all outbound calls)
+        uses: step-security/harden-runner@v2
+        with:
+          egress-policy: audit
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Set up a synthetic package.json
         # Use a fresh manifest (and drop the repo lockfile) so `pnpm install`
@@ -245,7 +280,12 @@ jobs:
     name: 'Version from dist-tag (next-12)'
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
+      - name: Harden the runner (Audit all outbound calls)
+        uses: step-security/harden-runner@v2
+        with:
+          egress-policy: audit
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - uses: ./
         with:
@@ -270,7 +310,12 @@ jobs:
     name: 'Version from semver range (^12.0.0-0)'
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
+      - name: Harden the runner (Audit all outbound calls)
+        uses: step-security/harden-runner@v2
+        with:
+          egress-policy: audit
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - uses: ./
         with:
@@ -299,7 +344,12 @@ jobs:
         include: ${{ github.actor == 'dependabot[bot]' && fromJSON('[{"os":"ubuntu-latest","major":"22"}]') || fromJSON('[{"os":"ubuntu-latest","major":"22"},{"os":"macos-latest","major":"22"},{"os":"windows-latest","major":"22"}]') }}
 
     steps:
-      - uses: actions/checkout@v7
+      - name: Harden the runner (Audit all outbound calls)
+        uses: step-security/harden-runner@v2
+        with:
+          egress-policy: audit
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - id: pnpm
         uses: ./
@@ -342,7 +392,12 @@ jobs:
     name: Runtime bun
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
+      - name: Harden the runner (Audit all outbound calls)
+        uses: step-security/harden-runner@v2
+        with:
+          egress-policy: audit
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: ./
         with:
           version: '12.21.0'
@@ -358,7 +413,12 @@ jobs:
     name: Runtime deno
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
+      - name: Harden the runner (Audit all outbound calls)
+        uses: step-security/harden-runner@v2
+        with:
+          egress-policy: audit
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: ./
         with:
           version: '12.21.0'
@@ -377,7 +437,12 @@ jobs:
     name: 'Runtime from devEngines.runtime'
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
+      - name: Harden the runner (Audit all outbound calls)
+        uses: step-security/harden-runner@v2
+        with:
+          egress-policy: audit
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Set up package.json with devEngines.runtime
         # Remove the action's own pnpm-lock.yaml so `pnpm install` doesn't
@@ -465,7 +530,12 @@ jobs:
     name: 'Explicit runtime overrides devEngines.runtime'
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
+      - name: Harden the runner (Audit all outbound calls)
+        uses: step-security/harden-runner@v2
+        with:
+          egress-policy: audit
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Set up package.json with conflicting devEngines.runtime
         run: |
@@ -512,7 +582,12 @@ jobs:
     name: 'Installed runtime beats context-aware shims'
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
+      - name: Harden the runner (Audit all outbound calls)
+        uses: step-security/harden-runner@v2
+        with:
+          egress-policy: audit
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Set up package.json with conflicting devEngines.runtime
         run: |
@@ -560,7 +635,12 @@ jobs:
       matrix:
         env_name: [PNPM_CONFIG_GLOBAL_SHIMS, pnpm_config_global_shims]
     steps:
-      - uses: actions/checkout@v7
+      - name: Harden the runner (Audit all outbound calls)
+        uses: step-security/harden-runner@v2
+        with:
+          egress-policy: audit
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Set up package.json with conflicting devEngines.runtime
         run: |
@@ -607,7 +687,12 @@ jobs:
     name: 'runtime version falls back to devEngines'
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
+      - name: Harden the runner (Audit all outbound calls)
+        uses: step-security/harden-runner@v2
+        with:
+          egress-policy: audit
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Set up package.json with devEngines.runtime version
         run: |
@@ -646,7 +731,12 @@ jobs:
       matrix:
         include: ${{ github.actor == 'dependabot[bot]' && fromJSON('[{"os":"ubuntu-latest","format":"tool-versions","file":".tool-versions","version":"24.19.0","runtime":""}]') || fromJSON('[{"os":"ubuntu-latest","format":"node-version","file":".node-version","version":"22.22.0","runtime":""},{"os":"ubuntu-latest","format":"tool-versions","file":".tool-versions","version":"24.19.0","runtime":""},{"os":"windows-latest","format":"nvmrc","file":".nvmrc","version":"22.22.0","runtime":"node"},{"os":"ubuntu-latest","format":"explicit","file":"custom-node-version","version":"22.22.0","runtime":"","configured-file":"custom-node-version"},{"os":"ubuntu-latest","format":"disabled","file":".node-version","version":"invalid-version-that-must-not-be-read","runtime":"","configured-file":"false"}]') }}
     steps:
-      - uses: actions/checkout@v7
+      - name: Harden the runner (Audit all outbound calls)
+        uses: step-security/harden-runner@v2
+        with:
+          egress-policy: audit
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Write version file in a subdirectory project
         env:
@@ -705,7 +795,12 @@ jobs:
     name: 'install: false skips pnpm install'
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
+      - name: Harden the runner (Audit all outbound calls)
+        uses: step-security/harden-runner@v2
+        with:
+          egress-policy: audit
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Set up package.json with a dependency
         run: |
@@ -744,7 +839,12 @@ jobs:
     name: 'No runtime, no manifest'
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
+      - name: Harden the runner (Audit all outbound calls)
+        uses: step-security/harden-runner@v2
+        with:
+          egress-policy: audit
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - id: pnpm
         uses: ./
@@ -788,7 +888,12 @@ jobs:
         # configuration has to reach it too.
         include: ${{ github.actor == 'dependabot[bot]' && fromJSON('[{"os":"ubuntu-latest","cache":false},{"os":"ubuntu-latest","cache":true}]') || fromJSON('[{"os":"ubuntu-latest","cache":false},{"os":"ubuntu-latest","cache":true},{"os":"macos-latest","cache":true},{"os":"windows-latest","cache":true}]') }}
     steps:
-      - uses: actions/checkout@v7
+      - name: Harden the runner (Audit all outbound calls)
+        uses: step-security/harden-runner@v2
+        with:
+          egress-policy: audit
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Configure a supply-chain policy so the verification runs
         # A one-minute floor activates the check without holding back any
@@ -833,7 +938,12 @@ jobs:
     name: 'Project in a subdirectory'
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
+      - name: Harden the runner (Audit all outbound calls)
+        uses: step-security/harden-runner@v2
+        with:
+          egress-policy: audit
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Move this project into docs/
         run: |
@@ -884,7 +994,12 @@ jobs:
     name: 'Deprecated package-json-file still works'
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
+      - name: Harden the runner (Audit all outbound calls)
+        uses: step-security/harden-runner@v2
+        with:
+          egress-policy: audit
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Move this project into web/
         run: |
@@ -927,7 +1042,12 @@ jobs:
     name: 'require-lockfile'
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
+      - name: Harden the runner (Audit all outbound calls)
+        uses: step-security/harden-runner@v2
+        with:
+          egress-policy: audit
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Set up a manifest with a matching lockfile
         run: |
@@ -1028,7 +1148,12 @@ jobs:
       matrix:
         os: ${{ github.actor == 'dependabot[bot]' && fromJSON('["ubuntu-latest"]') || fromJSON('["ubuntu-latest","windows-latest"]') }}
     steps:
-      - uses: actions/checkout@v7
+      - name: Harden the runner (Audit all outbound calls)
+        uses: step-security/harden-runner@v2
+        with:
+          egress-policy: audit
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Set up a checkout-root lockfile and a nested project without one
         # This repository's own pnpm-workspace.yaml has to go: with it in
