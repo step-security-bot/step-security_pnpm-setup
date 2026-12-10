@@ -794,6 +794,10 @@ jobs:
         # A one-minute floor activates the check without holding back any
         # version this repo already locks.
         run: |
+          set -e
+          # The workspace file already sets a floor; a second key would fail to parse.
+          grep -v '^minimumReleaseAge:' pnpm-workspace.yaml > pnpm-workspace.tmp
+          mv pnpm-workspace.tmp pnpm-workspace.yaml
           printf '\nminimumReleaseAge: 1\n' >> pnpm-workspace.yaml
         shell: bash
 
